@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>My Favorite Albums</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='red'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+<!-- CSS-only state: artist filter (radios) and sidebar open/closed (checkbox).
+     These must stay above <header> and <section> so the CSS "~" selectors can reach them. -->
+<input class="sr" type="radio" name="artist" id="all" checked>
+<input class="sr" type="radio" name="artist" id="a0">
+<input class="sr" type="radio" name="artist" id="a1">
+<input class="sr" type="radio" name="artist" id="a2">
+<input class="sr" type="checkbox" id="menu" checked>
+<input class="sr" type="checkbox" id="sub" checked>
+<input class="sr" type="checkbox" id="col">
+<input class="sr" type="radio" name="palette" id="c-red" value="red" checked>
+<input class="sr" type="radio" name="palette" id="c-blue" value="blue">
+<input class="sr" type="radio" name="palette" id="c-green" value="green">
+
+<header>
+  <h1>My Favorite Albums</h1>
+  <button id="theme" aria-label="Switch theme"></button>
+</header>
+
+<section>
+  <label for="menu" class="toggle" aria-label="Toggle menu">☰</label>
+
+  <nav>
+    <label for="all" class="pick home"><a href="home.html">Home</a></label>
+
+    <!-- Artists (collapsible) -->
+    <div class="group">
+      <label for="all" class="pick">All artists</label>
+      <label for="sub" class="arrow" aria-label="Collapse or expand artists">▾</label>
+    </div>
+    <div class="sub artists">
+      <ul>
+        <li><label for="a0" class="pick">Malcolm Todd</label></li>
+        <li><label for="a1" class="pick">Phendste</label></li>
+        <li><label for="a2" class="pick">Toby Obytay</label></li>
+      </ul>
+    </div>
+
+    <!-- Colour palettes (collapsible) -->
+    <div class="group">
+      <label for="col">Color</label>
+      <label for="col" class="arrow" aria-label="Collapse or expand colors">▾</label>
+    </div>
+    <div class="sub colors">
+      <ul>
+        <li><label for="c-red"><i class="dot" style="background:#922c2c"></i>Red</label></li>
+        <li><label for="c-blue"><i class="dot" style="background:#2c5a92"></i>Blue</label></li>
+        <li><label for="c-green"><i class="dot" style="background:#2c7a45"></i>Green</label></li>
+      </ul>
+    </div>
+
+    <a href="#about">About</a>
+  </nav>
+
+  <main>
+    <!-- Album grid -->
+    <div class="grid">
+      <a class="card" data-a="0" href="#do-that-again"><div class="cover" style="--h:0"><span>Do That Again</span><img src="images/Do That Again.jpg" alt=""></div><b>Do That Again</b><small>Malcolm Todd</small></a>
+      <a class="card" data-a="0" href="#sweet-boy"><div class="cover" style="--h:70"><span>Sweet Boy</span><img src="images/Sweet Boy.jpg" alt=""></div><b>Sweet Boy</b><small>Malcolm Todd</small></a>
+      <a class="card" data-a="1" href="#in-the-dark"><div class="cover" style="--h:140"><span>In the Dark</span><img src="images/in the dark.jpg" alt=""></div><b>In the Dark</b><small>Phendste</small></a>
+      <a class="card" data-a="1" href="#under-the-rug"><div class="cover" style="--h:210"><span>Under the Rug</span><img src="images/under the rug.jpg" alt=""></div><b>Under the Rug</b><small>Phendste</small></a>
+      <a class="card" data-a="2" href="#obytay"><div class="cover" style="--h:280"><span>Obytay</span><img src="images/Obytay.jpg" alt=""></div><b>Obytay</b><small>Toby Obytay</small></a>
+    </div>
+
+    <!-- Album pages: shown one at a time through :target -->
+    <article class="album" id="do-that-again">
+      <img class="backdrop" src="images/Do That Again.jpg" alt="">
+      <a class="back" href="#">← All albums</a>
+      <div class="detail">
+        <div class="cover" style="--h:0"><span>Do That Again</span><img src="images/Do That Again.jpg" alt=""></div>
+        <div class="info">
+          <h2>Do That Again</h2>
+          <p class="muted">Malcolm Todd</p>
+          <ol class="tracks">
+            <li><button data-src="mp3/malcolm todd/do_that_again/Malcolm Todd - Jean Skirt.mp3">Jean Skirt</button></li>
+            <li><button data-src="mp3/malcolm todd/do_that_again/Malcolm Todd - Obsessica.mp3">Obsessica</button></li>
+            <li><button data-src="mp3/malcolm todd/do_that_again/Malcolm Todd - Free.99.mp3">Free.99</button></li>
+            <li><button data-src="mp3/malcolm todd/do_that_again/Malcolm Todd - Breathe.mp3">Breathe</button></li>
+            <li><button data-src="mp3/malcolm todd/do_that_again/Malcolm Todd - I Saw Your Face.mp3">I Saw Your Face</button></li>
+            <li><button data-src="mp3/malcolm todd/do_that_again/Malcolm Todd - Difficult Love.mp3">Difficult Love</button></li>
+            <li><button data-src="mp3/malcolm todd/do_that_again/Malcolm Todd - Malcolm In The Middle.mp3">Malcolm In The Middle</button></li>
+            <li><button data-src="mp3/malcolm todd/do_that_again/Malcolm Todd - Ain't That The Truth.mp3">Ain't That The Truth</button></li>
+            <li><button data-src="mp3/malcolm todd/do_that_again/Malcolm Todd - Gun To My Head.mp3">Gun To My Head</button></li>
+            <li><button data-src="mp3/malcolm todd/do_that_again/Malcolm Todd - X's &amp; O's.mp3">X's &amp; O's</button></li>
+            <li><button data-src="mp3/malcolm todd/do_that_again/Malcolm Todd - Lonely Song.mp3">Lonely Song</button></li>
+            <li><button data-src="mp3/malcolm todd/do_that_again/Malcolm Todd - Good Bye.mp3">Good Bye</button></li>
+            <li><button data-src="mp3/malcolm todd/do_that_again/Malcolm Todd - Do That Again.mp3">Do That Again</button></li>
+          </ol>
+        </div>
+      </div>
+    </article>
+
+    <article class="album" id="sweet-boy">
+      <img class="backdrop" src="images/Sweet Boy.jpg" alt="">
+      <a class="back" href="#">← All albums</a>
+      <div class="detail">
+        <div class="cover" style="--h:70"><span>Sweet Boy</span><img src="images/Sweet Boy.jpg" alt=""></div>
+        <div class="info">
+          <h2>Sweet Boy</h2>
+          <p class="muted">Malcolm Todd</p>
+          <ol class="tracks">
+            <li><button data-src="mp3/malcolm todd/sweet_boy/Malcolm Todd - Earrings.mp3">Earrings</button></li>
+            <li><button data-src="mp3/malcolm todd/sweet_boy/Malcolm Todd - Roommates.mp3">Roommates</button></li>
+            <li><button data-src="mp3/malcolm todd/sweet_boy/Malcolm Todd - On My Shoulder.mp3">On My Shoulder</button></li>
+            <li><button data-src="mp3/malcolm todd/sweet_boy/Malcolm Todd - Thailand.mp3">Thailand</button></li>
+            <li><button data-src="mp3/malcolm todd/sweet_boy/Malcolm Todd - Ladygirl.mp3">Ladygirl</button></li>
+            <li><button data-src="mp3/malcolm todd/sweet_boy/Malcolm Todd - Sweet Boy.mp3">Sweet Boy</button></li>
+            <li><button data-src="mp3/malcolm todd/sweet_boy/Malcolm Todd - Rodrick Rules.mp3">Rodrick Rules</button></li>
+            <li><button data-src="mp3/malcolm todd/sweet_boy/Malcolm Todd - 4Me 4Me.mp3">4Me 4Me</button></li>
+            <li><button data-src="mp3/malcolm todd/sweet_boy/Malcolm Todd - Art House.mp3">Art House</button></li>
+            <li><button data-src="mp3/malcolm todd/sweet_boy/Malcolm Todd - Sore Throat.mp3">Sore Throat</button></li>
+            <li><button data-src="mp3/malcolm todd/sweet_boy/Malcolm Todd - Rockstar Boyfriend.mp3">Rockstar Boyfriend</button></li>
+            <li><button data-src="mp3/malcolm todd/sweet_boy/Malcolm Todd, Eem Triplin - New Friends (feat. Eem Triplin).mp3">New Friends (feat. Eem Triplin)</button></li>
+            <li><button data-src="mp3/malcolm todd/sweet_boy/Malcolm Todd - Accutane.mp3">Accutane</button></li>
+            <li><button data-src="mp3/malcolm todd/sweet_boy/Malcolm Todd - Hot in NY.mp3">Hot in NY</button></li>
+            <li><button data-src="mp3/malcolm todd/sweet_boy/Malcolm Todd - Pillow.mp3">Pillow</button></li>
+            <li><button data-src="mp3/malcolm todd/sweet_boy/Malcolm Todd - Mr. Incorrect.mp3">Mr. Incorrect</button></li>
+          </ol>
+        </div>
+      </div>
+    </article>
+
+    <article class="album" id="in-the-dark">
+      <img class="backdrop" src="images/in the dark.jpg" alt="">
+      <a class="back" href="#">← All albums</a>
+      <div class="detail">
+        <div class="cover" style="--h:140"><span>In the Dark</span><img src="images/in the dark.jpg" alt=""></div>
+        <div class="info">
+          <h2>In the Dark</h2>
+          <p class="muted">Phendste</p>
+          <ol class="tracks">
+            <li><button data-src="mp3/phendste/in_the_dark/phendste - afterthoughts.mp3">afterthoughts</button></li>
+            <li><button data-src="mp3/phendste/in_the_dark/phendste - dead.mp3">dead</button></li>
+            <li><button data-src="mp3/phendste/in_the_dark/phendste - perfect time.mp3">perfect time</button></li>
+            <li><button data-src="mp3/phendste/in_the_dark/phendste - don't forget me.mp3">don't forget me</button></li>
+            <li><button data-src="mp3/phendste/in_the_dark/phendste - tone.mp3">tone</button></li>
+            <li><button data-src="mp3/phendste/in_the_dark/phendste - pursue it.mp3">pursue it</button></li>
+            <li><button data-src="mp3/phendste/in_the_dark/phendste - in the dark.mp3">in the dark</button></li>
+            <li><button data-src="mp3/phendste/in_the_dark/phendste - fate.mp3">fate</button></li>
+            <li><button data-src="mp3/phendste/in_the_dark/phendste - bittersweet.mp3">bittersweet</button></li>
+          </ol>
+        </div>
+      </div>
+    </article>
+
+    <article class="album" id="under-the-rug">
+      <img class="backdrop" src="images/under the rug.jpg" alt="">
+      <a class="back" href="#">← All albums</a>
+      <div class="detail">
+        <div class="cover" style="--h:210"><span>Under the Rug</span><img src="images/under the rug.jpg" alt=""></div>
+        <div class="info">
+          <h2>Under the Rug</h2>
+          <p class="muted">Phendste</p>
+          <ol class="tracks">
+            <li><button data-src="mp3/phendste/under_the_rug/phendste - under the rug.mp3">under the rug</button></li>
+            <li><button data-src="mp3/phendste/under_the_rug/phendste - small talk.mp3">small talk</button></li>
+            <li><button data-src="mp3/phendste/under_the_rug/phendste - train.mp3">train</button></li>
+            <li><button data-src="mp3/phendste/under_the_rug/phendste - so simple.mp3">so simple</button></li>
+            <li><button data-src="mp3/phendste/under_the_rug/phendste - love life.mp3">love life</button></li>
+            <li><button data-src="mp3/phendste/under_the_rug/phendste - thin ice.mp3">thin ice</button></li>
+            <li><button data-src="mp3/phendste/under_the_rug/phendste - i'd find you.mp3">i'd find you</button></li>
+          </ol>
+        </div>
+      </div>
+    </article>
+
+    <article class="album" id="obytay">
+      <img class="backdrop" src="images/Obytay.jpg" alt="">
+      <a class="back" href="#">← All albums</a>
+      <div class="detail">
+        <div class="cover" style="--h:280"><span>Obytay</span><img src="images/Obytay.jpg" alt=""></div>
+        <div class="info">
+          <h2>Obytay</h2>
+          <p class="muted">Toby Obytay</p>
+          <ol class="tracks">
+            <li><button data-src="mp3/toby obytay/obytay/Toby Obytay - Supercell (Windmill) - Demo.mp3">Supercell (Windmill) - Demo</button></li>
+            <li><button data-src="mp3/toby obytay/obytay/Toby Obytay - Bonsoir Baby!.mp3">Bonsoir Baby!</button></li>
+            <li><button data-src="mp3/toby obytay/obytay/Toby Obytay - All Moths Are Like.mp3">All Moths Are Like</button></li>
+            <li><button data-src="mp3/toby obytay/obytay/Toby Obytay - Space Ninja Mongrel.mp3">Space Ninja Mongrel</button></li>
+            <li><button data-src="mp3/toby obytay/obytay/Toby Obytay - Shivering Blue.mp3">Shivering Blue</button></li>
+            <li><button data-src="mp3/toby obytay/obytay/Toby Obytay - Ouch My Retinas!.mp3">Ouch My Retinas!</button></li>
+            <li><button data-src="mp3/toby obytay/obytay/Toby Obytay - Cowboy Kiss Up To Ya!.mp3">Cowboy Kiss Up To Ya!</button></li>
+            <li><button data-src="mp3/toby obytay/obytay/Toby Obytay - PASTAtic Limbs.mp3">PASTAtic Limbs</button></li>
+            <li><button data-src="mp3/toby obytay/obytay/Toby Obytay - Sixth Sense.mp3">Sixth Sense</button></li>
+            <li><button data-src="mp3/toby obytay/obytay/Toby Obytay - Gardenias and Roses.mp3">Gardenias and Roses</button></li>
+            <li><button data-src="mp3/toby obytay/obytay/Toby Obytay - Toby, Don't Run Away!.mp3">Toby, Don't Run Away!</button></li>
+          </ol>
+        </div>
+      </div>
+    </article>
+    <!-- About page: opens through :target like an album -->
+    <article class="album about" id="about">
+      <a class="back" href="#">← All albums</a>
+      <h2>About</h2>
+      <p>My Favorite Albums is a small collection of albums I keep coming back to, by Malcolm Todd, Phendste and Toby Obytay.</p>
+      <p>Pick an album to see its tracks, then press a track to play it from the player bar at the bottom. The bar has previous, play/pause, next, a seek bar and a volume slider, and it moves on to the next track by itself.</p>
+      <p>Use the sidebar to filter by artist or to change the color palette (red, blue or green). The button in the top-right corner switches between light and dark mode. Your color and theme choices are remembered.</p>
+    </article>
+  </main>
+</section>
+
+<!-- Player -->
+<div id="player">
+  <div id="now">Pick an album to start listening</div>
+  <button id="prev" aria-label="Previous" disabled>⏮</button>
+  <button id="pp" aria-label="Play or pause" disabled>▶</button>
+  <button id="next" aria-label="Next" disabled>⏭</button>
+  <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek" disabled>
+  <span id="time">0:00 / 0:00</span>
+  <input id="vol" type="range" min="0" max="100" value="100" aria-label="Volume">
+</div>
+
+</body>
+</html>
